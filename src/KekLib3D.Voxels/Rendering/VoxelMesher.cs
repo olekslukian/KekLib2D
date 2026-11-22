@@ -110,7 +110,7 @@ public static class VoxelMesher
             }
         }
 
-        vertices = vertList.ToArray();
-        indices = indexList.ToArray();
+        vertices = [.. vertList];
+        indices = [.. indexList];
     }
 }

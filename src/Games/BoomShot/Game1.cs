@@ -65,7 +65,7 @@ public class Game1 : Core3D
         var basePlayer = new ControllablePlayer("user", Input)
         {
             Speed = _gameSettings.MovingSpeed,
-            IsMouseGrabbed = false,
+            IsMouseGrabbed = true,
             AreControlsEnabled = true,
         };
 
