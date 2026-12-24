@@ -17,6 +17,41 @@ This plan upgrades the `KekLib2D` workspace (including its two git submodules) f
 
 ---
 
+## Implementation Status
+
+- **Phase 0: Prerequisites & Safety Net**
+  - [x] .NET 10 SDK installed (`10.0.405`)
+  - [x] Created branch `upgrade/net10-mg386` in `KekLib2D`, `src/KekLib.Simple-ECS`, and `src/KekLib.ImGuiNet`
+  - [ ] Confirm IDE MonoGame extension (if used) is updated to 3.8.6
+- **Phase 1: Root `Directory.Build.props` & `Directory.Packages.props`**
+  - [x] Created `Directory.Build.props` (`net10.0`)
+  - [x] Created `Directory.Packages.props` (`MonoGame.Framework.DesktopGL` & `MonoGame.Content.Builder.Task` `3.8.6.1`)
+- **Phase 2: Main Repo Projects**
+  - [x] Updated library `.csproj` files (`KekLib2D.Core`, `KekLib3D`, `KekLib3D.Voxels`)
+  - [x] Updated game `.csproj` files (`BoomShot`, `Sandbox`, `SlimeKiller`)
+  - [x] Applied Phase 2.3 cleanups (removed stale `KekLib3D.Blocks` ref in `Sandbox.csproj`; aligned `BoomShot/Content/Content.mgcb` to `DesktopGL` and `$(Platform)`)
+- **Phase 3: Git Submodules (Standalone-Buildable)**
+  - [x] Updated `src/KekLib.Simple-ECS/SimpleEcs.csproj` to `net10.0`
+  - [x] Created `src/KekLib.ImGuiNet/Directory.Packages.props` and `src/KekLib.ImGuiNet/.config/dotnet-tools.json` (`3.8.6.1`, for standalone builds); updated `Monogame.ImGuiNet.csproj` (added `<PrivateAssets>All</PrivateAssets>`, removed `MonoGame.Content.Builder.Task` & `RestoreDotnetTools`) and `Monogame.ImGuiNetSamples.csproj`
+  - [x] Standalone builds verified (`SimpleEcs.csproj`: 0 warnings, 0 errors; `Monogame.ImGuiNet.sln`: 1 pre-existing `CS0168` warning, 0 errors; `suzanne.fbx` built with MGCB `3.8.6.1`)
+- **Phase 4: `.NET` Content Tools (`.config/dotnet-tools.json`)**
+  - [x] Updated all 5 tool versions in `.config/dotnet-tools.json` to `3.8.6.1`
+  - [x] `dotnet tool restore` completed cleanly (all 5 tools at `3.8.6.1`)
+- **Phase 5: Clean, Build & Verify**
+  - [x] 5.1 Purged stale `bin/`, `obj/`, `Content/bin/`, and `Content/obj/` under `src/`
+  - [x] 5.2 `dotnet restore KekLib2D.sln` and `dotnet build KekLib2D.sln --no-restore` passed (0 warnings, 0 errors; all 9 projects targeting `net10.0`, `.xnb` outputs rebuilt under `Content/bin/DesktopGL`)
+  - [x] 5.3 Compile check: `src/KekLib3D/Components/Crosshair.cs` line 22 (`_pixelTexture.SetData([Color]);`) compiled cleanly without modification
+  - [x] 5.3 Manual runtime check: `Sandbox` (ImGui window rendering, text input, panel clipping)
+  - [x] 5.3 Manual runtime check: `SlimeKiller` (`04B_30.spritefont` spacing/alignment & audio playback)
+  - [x] 5.3 Manual runtime check: `BoomShot` (voxel textures, meshing, crosshair, camera/input)
+- **Phase 6: Git Commit Order (Submodules First)**
+  - [x] Local commit in `src/KekLib.Simple-ECS` (`upgrade/net10-mg386`, `234737a`)
+  - [x] Local commit in `src/KekLib.ImGuiNet` (`upgrade/net10-mg386`, `a36f688`)
+  - [x] Local commit in `KekLib2D` (`upgrade/net10-mg386`)
+  - [x] Pushed `upgrade/net10-mg386` inside-out (`KekLib.Simple-ECS` → `KekLib.ImGuiNet` → `KekLib2D`)
+
+---
+
 ## Phase 0: Prerequisites & Safety Net
 
 1. **Install the .NET 10 SDK**
