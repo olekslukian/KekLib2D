@@ -1,30 +1,70 @@
 using System;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
 
 namespace KekLib2D.Core.Base;
 
 public abstract class BaseScene(Core core) : IScene
 {
-    protected Core Core { get; } = core;
+    protected Core Core { get; } = core ?? throw new ArgumentNullException(nameof(core));
+    protected ContentManager Content { get; } = new ContentManager(core.Services, Core.Content.RootDirectory);
+    protected bool IsDisposed { get; private set; }
+
+    public virtual bool DrawBelow => false;
+    public virtual bool UpdateBelow => false;
 
     public virtual void Initialize()
     {
         LoadContent();
     }
-    public abstract void LoadContent();
+
+    public virtual void LoadContent()
+    {
+    }
+
     public virtual void UnloadContent()
     {
-        Core.Content.Unload();
+        Content.Unload();
     }
+
+    public virtual void OnEnter()
+    {
+    }
+
+    public virtual void OnExit()
+    {
+    }
+
+    public virtual void OnPause()
+    {
+    }
+
+    public virtual void OnResume()
+    {
+    }
+
     public abstract void Update(GameTime gameTime);
     public abstract void Draw(GameTime gameTime);
 
-    public virtual void Dispose()
+    public void Dispose()
     {
-        UnloadContent();
-        Core.Content.Dispose();
+        Dispose(true);
         GC.SuppressFinalize(this);
     }
 
-    ~BaseScene() => Dispose();
+    protected virtual void Dispose(bool disposing)
+    {
+        if (IsDisposed)
+        {
+            return;
+        }
+
+        if (disposing)
+        {
+            UnloadContent();
+            Content.Dispose();
+        }
+
+        IsDisposed = true;
+    }
 }

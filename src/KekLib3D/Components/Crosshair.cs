@@ -12,6 +12,7 @@ public class Crosshair : IDisposable
   private readonly GraphicsDevice _graphicsDevice;
   private readonly SpriteBatch _spriteBatch;
   private readonly Texture2D _pixelTexture;
+  private bool _isDisposed;
 
   public Crosshair(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch)
   {
@@ -43,8 +44,13 @@ public class Crosshair : IDisposable
 
   public void Dispose()
   {
+    if (_isDisposed)
+    {
+      return;
+    }
+
     _pixelTexture?.Dispose();
-    _spriteBatch?.Dispose();
+    _isDisposed = true;
     GC.SuppressFinalize(this);
   }
 
