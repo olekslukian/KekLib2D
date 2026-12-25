@@ -1,5 +1,6 @@
 
 using KekLib2D.Core.Audio;
+using KekLib2D.Core.Base;
 using KekLib2D.Core.Input;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
@@ -18,6 +19,7 @@ public class Core : Game
     public static InputManager Input { get; private set; }
     public static bool ExitOnEscape { get; set; }
     public static AudioController Audio { get; private set; }
+    public static SceneManager SceneManager { get; private set; }
 
     public Core(string title, int width, int height, bool fullScreen)
     {
@@ -51,7 +53,7 @@ public class Core : Game
 
         Input = new InputManager();
         Audio = new AudioController();
-
+        SceneManager = new SceneManager();
     }
 
     protected override void Update(GameTime gameTime)
@@ -64,12 +66,22 @@ public class Core : Game
             Exit();
         }
 
+        SceneManager.Update(gameTime);
+
         base.Update(gameTime);
+    }
+
+    protected override void Draw(GameTime gameTime)
+    {
+        SceneManager.Draw(gameTime);
+        base.Draw(gameTime);
     }
 
     protected override void UnloadContent()
     {
-        Audio.Dispose();
+        SceneManager?.Clear();
+        Audio?.Dispose();
+        SpriteBatch?.Dispose();
         base.UnloadContent();
     }
 }

@@ -30,4 +30,11 @@ public class Core3D(string title, int width, int height, bool fullScreen) : Core
     {
         base.Draw(gameTime);
     }
+
+    protected override void UnloadContent()
+    {
+        base.UnloadContent();
+        BasicEffect?.Dispose();
+        BasicEffect = null;
+    }
 }

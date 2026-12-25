@@ -90,6 +90,12 @@ public class VoxelMapSerializer
 
         var json = JsonSerializer.Serialize(mapData, _serializerOptions);
 
+        var directory = Path.GetDirectoryName(filePath);
+        if (!string.IsNullOrEmpty(directory))
+        {
+            Directory.CreateDirectory(directory);
+        }
+
         File.WriteAllText(filePath, json);
     }
 
