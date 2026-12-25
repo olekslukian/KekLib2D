@@ -67,7 +67,7 @@ public class Game1 : Core
         _slime.OnBounce += () => Audio.PlaySoundEffect(_bounceSfx);
         _slime.OnCollected += () => Audio.PlaySoundEffect(_collectSfx);
 
-        _font = Content.Load<SpriteFont>("fonts/04B_30");
+        _font = Content.Load<SpriteFont>("Fonts/04B_30");
 
     }
 
