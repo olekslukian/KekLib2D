@@ -51,11 +51,11 @@ src/Games/Sandbox/
 ├── Scenes/
 │   ├── SandboxScene.cs               # Abstract BaseScene subclass adding virtual DrawImGui(GameTime)
 │   ├── MainMenuScene.cs              # Launch menu: New Map modal, Load Map modal, Exit
-│   ├── LoadingScene.cs               # Background JSON load + CPU meshing with ImGui spinner & error fallback
+│   ├── MapLoadingScene.cs            # Background JSON load + CPU meshing with ImGui spinner & error fallback
 │   ├── EditorScene.cs                # 3D voxel editor loop, HasUnsavedChanges tracking, HUD badge, Esc & quick-save
 │   └── PauseMenuScene.cs             # Overlay pause menu (DrawBelow=true) + unified unsaved-changes confirmation modal
 └── maps/
-    └── map.json                      # Existing sample map available via Load Map
+    └── *.json                        # Saved maps available via Load Map (e.g., map.json)
 
 src/Games/Sandbox.Content/
 ├── Builder.cs                        # MonoGame content builder configuration
@@ -89,9 +89,9 @@ src/Games/Sandbox.Content/
 
 1. **`MainMenuScene`**:
    - **New Map**: opens `"New Map Settings"` modal with name/width/height validation and overwrite confirmation for existing maps, then replaces into `EditorScene.CreateNew(...)` (`HasUnsavedChanges = true`).
-   - **Load Map**: opens `MapListModal` populated from `MapStorage.ListMaps()`, and replaces into `LoadingScene`.
+   - **Load Map**: opens `MapListModal` populated from `MapStorage.ListMaps()`, and replaces into `MapLoadingScene`.
    - **Exit**: calls `Core.Exit()`.
-2. **`LoadingScene`**:
+2. **`MapLoadingScene`**:
    - Displays a centered ImGui spinner (`ImGuiWidgets.Spinner`) and `"Loading '<mapName>'..."` while running CPU-only work on a background thread (`Task.Run`): JSON load (`VoxelMapSerializer.LoadMap`), size validation, `VoxelMap.FromMapData`, and `VoxelMesher.Build`.
    - Once complete on the main thread, replaces into `EditorScene.FromPreloaded(...)`, which uploads the prebuilt vertex/index buffers via `VoxelRenderer.Upload(...)`.
    - On invalid/corrupt files, displays the error inline with a **Back to Main Menu** button.
@@ -106,7 +106,7 @@ src/Games/Sandbox.Content/
    - Overlaid on top of the frozen, visible `EditorScene` with an unlocked cursor.
    - **Resume** (`Esc` or button): pops back to `EditorScene`.
    - **Save Map**: calls `_editor.Save()` and displays brief status feedback.
-   - **Load Map**, **Main Menu**, **Exit App**: guarded by a unified `"Unsaved Changes"` modal when `_editor.HasUnsavedChanges` is `true`, offering **Save & Continue**, **Discard & Continue**, and **Cancel**.
+   - **Load Map**, **Main Menu**, **Exit**: guarded by a unified `"Unsaved Changes"` modal when `_editor.HasUnsavedChanges` is `true`, offering **Save & Continue**, **Discard & Continue**, and **Cancel**.
 
 ## Controls
 
@@ -140,7 +140,7 @@ src/Games/Sandbox.Content/
 | Thin host, shared context, ImGui pass | `Game1.cs`, `SandboxContext.cs` | `KekLib3D/Core3D.cs`, `KekLib2D.Core/Core.cs` |
 | Scene stack & transitions | `Scenes/SandboxScene.cs` | `KekLib2D.Core/Base/SceneManager.cs`, `BaseScene.cs`, `IScene.cs` |
 | Launch menu & New Map modal | `Scenes/MainMenuScene.cs` | `KekLib.ImGuiNet/MonoGame.ImGuiNet/` |
-| Async map loading & spinner | `Scenes/LoadingScene.cs`, `UI/ImGuiWidgets.cs` | `KekLib3D.Voxels/Rendering/VoxelMesher.cs`, `VoxelRenderer.cs` |
+| Async map loading & spinner | `Scenes/MapLoadingScene.cs`, `UI/ImGuiWidgets.cs` | `KekLib3D.Voxels/Rendering/VoxelMesher.cs`, `VoxelRenderer.cs` |
 | Editor loop, HUD, quick-save, unsaved state | `Scenes/EditorScene.cs` | `KekLib3D.Voxels/Rendering/VoxelMap.cs`, `VoxelRenderer.cs` |
 | Pause overlay & unsaved-changes guard | `Scenes/PauseMenuScene.cs` | `UI/MapListModal.cs` |
 | Maps directory & filename validation | `Serialization/MapStorage.cs` | — |
