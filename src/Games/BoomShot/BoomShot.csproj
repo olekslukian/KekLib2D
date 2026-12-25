@@ -4,14 +4,15 @@
     <RollForward>Major</RollForward>
     <PublishReadyToRun>false</PublishReadyToRun>
     <TieredCompilation>false</TieredCompilation>
+    <MonoGamePlatform>DesktopGL</MonoGamePlatform>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="MonoGame.Framework.DesktopGL" />
-    <PackageReference Include="MonoGame.Content.Builder.Task" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\KekLib2D.Core\KekLib2D.Core.csproj" />
     <ProjectReference Include="..\..\KekLib3D\KekLib3D.csproj" />
     <ProjectReference Include="..\..\KekLib3D.Voxels\KekLib3D.Voxels.csproj" />
   </ItemGroup>
+  <Import Project="..\BoomShot.Content\BuildContent.targets" />
 </Project>

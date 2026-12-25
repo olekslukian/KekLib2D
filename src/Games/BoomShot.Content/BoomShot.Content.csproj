@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Standalone console application that replaces BoomShot's legacy Content.mgcb + dotnet-mgcb tool.
+    Instead of an external .mgcb text manifest, asset build rules live directly in C# (Builder.cs)
+    and compile to an executable invoked by BuildContent.targets whenever BoomShot builds.
+
+    Note:
+    - <TargetFramework>net10.0</TargetFramework> is inherited from the root Directory.Build.props.
+    - The package version for MonoGame.Framework.Content.Pipeline is managed centrally in
+      the root Directory.Packages.props (Central Package Management).
+    - This project lives as a sibling (BoomShot.Content/) rather than inside BoomShot/Content/
+      so BoomShot's SDK-style **/*.cs glob does not accidentally compile Builder.cs.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.Content.Pipeline" />
+    <!-- MonoGame.Framework.Content.Pipeline depends on types (e.g. Color, TargetPlatform helpers)
+         from MonoGame.Framework, so the builder console app also references DesktopGL directly.
+         This does NOT lock the output assets to DesktopGL: target platform is still passed via CLI. -->
+    <PackageReference Include="MonoGame.Framework.DesktopGL" />
+  </ItemGroup>
+</Project>

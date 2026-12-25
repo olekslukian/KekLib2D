@@ -1,0 +1,72 @@
+<Project>
+  <!--
+    MSBuild integration file imported by Sandbox.csproj to hook the code-first
+    Sandbox.Content builder into the normal build, publish, and clean lifecycle.
+
+    How this replaces MonoGame.Content.Builder.Task:
+    1. $(MonoGamePlatform) defaults to DesktopGL here, and can be overridden in the game's
+       .csproj (e.g., <MonoGamePlatform>DesktopVK</MonoGamePlatform>) to switch backends
+       per game without touching Builder.cs or any asset rules.
+    2. A build-order-only <ProjectReference> ensures MSBuild restores and compiles
+       Sandbox.Content.csproj BEFORE Sandbox builds (preventing parallel build races in
+       KekLib2D.sln), while ReferenceOutputAssembly="false" ExcludeAssets="all" Private="false"
+       stops pipeline DLLs or native tools from leaking into the game's bin/ or publish/.
+    3. BuildContent runs BeforeTargets="AssignTargetPaths" so that the <Content> items we
+       register from the staging folder are included by BOTH `dotnet build` and `dotnet publish`.
+       (Writing straight into $(OutputPath)Content would work for build/run, but dotnet publish
+       ignores files written outside MSBuild <Content> items.)
+    4. Set WorkflowMode=true (e.g. in CI) to skip rebuilding content when assets are pre-built.
+  -->
+  <PropertyGroup>
+    <MonoGamePlatform Condition="'$(MonoGamePlatform)' == ''">DesktopGL</MonoGamePlatform>
+    <_ContentProjectDir>$(MSBuildThisFileDirectory)</_ContentProjectDir>
+    <_ContentProject>$(_ContentProjectDir)Sandbox.Content.csproj</_ContentProject>
+    <_ContentOutputRoot>$(_ContentProjectDir)bin\$(MonoGamePlatform)</_ContentOutputRoot>
+    <_ContentOutputDir>$(_ContentOutputRoot)\Content</_ContentOutputDir>
+    <_ContentIntermediateDir>$(_ContentProjectDir)obj\$(MonoGamePlatform)\Content</_ContentIntermediateDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Guarantees restore/build order without referencing or copying the content builder's outputs. -->
+    <ProjectReference Include="$(_ContentProject)"
+                      ReferenceOutputAssembly="false"
+                      ExcludeAssets="all"
+                      Private="false" />
+  </ItemGroup>
+
+  <Target Name="BuildContent" BeforeTargets="AssignTargetPaths" Condition="'$(WorkflowMode)' != 'true'">
+    <!--
+      Runs the already-compiled content builder executable (no-build relies on the ProjectReference
+      above having already built $(Configuration)).
+      Verified MonoGame 3.8.6.1 CLI flags:
+        build                   Subcommand to compile assets
+        -s / src                Source asset directory (Assets/)
+        -o / output             Staging root directory; ContentBuilder appends Content/ automatically
+                                (because ContentCollection's default ContentRoot is "Content")
+        -i / intermediate       Incremental build cache directory
+        -p / platform           Target platform from $(MonoGamePlatform)
+        -g / graphics-profile   Reach (matches legacy Content.mgcb; change to HiDef if needed)
+    -->
+    <Exec Command="dotnet run --project &quot;$(_ContentProject)&quot; -c $(Configuration) --no-build -- build -s &quot;$(_ContentProjectDir)Assets&quot; -o &quot;$(_ContentOutputRoot)&quot; -i &quot;$(_ContentIntermediateDir)&quot; -p $(MonoGamePlatform) -g Reach" />
+
+    <!--
+      Register every staged output file as an MSBuild <Content> item mapped under Content/.
+      We populate @_BuiltContent first so MSBuild evaluates %(RecursiveDir), %(Filename), and
+      %(Extension) per file inside the target (referencing them directly inside the same
+      <Content Include="..."> inside a target leaves them blank in MSBuild).
+    -->
+    <ItemGroup>
+      <_BuiltContent Include="$(_ContentOutputDir)\**\*" />
+      <Content Include="@(_BuiltContent)">
+        <Link>Content\%(RecursiveDir)%(Filename)%(Extension)</Link>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        <Visible>false</Visible>
+      </Content>
+    </ItemGroup>
+  </Target>
+
+  <Target Name="CleanContent" AfterTargets="Clean">
+    <RemoveDir Directories="$(_ContentOutputDir);$(_ContentIntermediateDir)" />
+  </Target>
+</Project>
