@@ -21,6 +21,7 @@ A voxel-terrain FPS rogue-lite, using the custom voxel engine in `KekLib3D.Voxel
 
 ### Sandbox
 A voxel map editor, mostly built on top of `KekLib3D.Voxels`.
+- Architecture map: [src/Games/Sandbox/ARCHITECTURE.md](src/Games/Sandbox/ARCHITECTURE.md)
 
 ## Context
 - Keep explanations grounded in this project's actual code rather than generic advice.
