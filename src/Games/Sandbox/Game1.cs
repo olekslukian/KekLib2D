@@ -48,6 +48,7 @@ public class Game1 : Core3D
 
     protected override void Initialize()
     {
+
         base.Initialize();
 
         GraphicsDevice.DepthStencilState = DepthStencilState.Default;

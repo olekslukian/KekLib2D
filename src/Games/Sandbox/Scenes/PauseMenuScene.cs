@@ -235,7 +235,7 @@ public sealed class PauseMenuScene(Game1 game, SandboxContext context, EditorSce
 
     private void LoadAndReplace(string mapName)
     {
-        Core.SceneManager.Replace(new LoadingScene(Game, Context, mapName));
+        Core.SceneManager.Replace(new MapLoadingScene(Game, Context, mapName));
     }
 
     private void SetStatus(string message, bool isError)

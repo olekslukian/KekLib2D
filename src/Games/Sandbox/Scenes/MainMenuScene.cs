@@ -196,7 +196,7 @@ public sealed class MainMenuScene(Game1 game, SandboxContext context) : SandboxS
 
     private void HandleLoadMap(string mapName)
     {
-        Core.SceneManager.Replace(new LoadingScene(Game, Context, mapName));
+        Core.SceneManager.Replace(new MapLoadingScene(Game, Context, mapName));
     }
 }
 

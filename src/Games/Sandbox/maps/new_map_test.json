@@ -1,0 +1,348 @@
+{
+  "MapSize": {
+    "Width": 1000,
+    "Height": 1000
+  },
+  "Voxels": [
+    {
+      "Position": {
+        "X": -17,
+        "Y": 0,
+        "Z": -6
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -17,
+        "Y": 1,
+        "Z": -6
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -16,
+        "Y": 1,
+        "Z": -6
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -20,
+        "Y": 0,
+        "Z": -7
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -20,
+        "Y": 1,
+        "Z": -7
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -22,
+        "Y": 0,
+        "Z": -8
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -22,
+        "Y": 1,
+        "Z": -8
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -25,
+        "Y": 0,
+        "Z": -9
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -25,
+        "Y": 1,
+        "Z": -9
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -25,
+        "Y": 2,
+        "Z": -9
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -29,
+        "Y": 0,
+        "Z": -11
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -31,
+        "Y": 0,
+        "Z": -10
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -31,
+        "Y": 0,
+        "Z": -9
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -34,
+        "Y": 0,
+        "Z": -9
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -36,
+        "Y": 0,
+        "Z": -9
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -5,
+        "Y": 0,
+        "Z": -3
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -6,
+        "Y": 0,
+        "Z": -3
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -6,
+        "Y": 0,
+        "Z": -4
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -5,
+        "Y": 0,
+        "Z": -2
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    },
+    {
+      "Position": {
+        "X": -5,
+        "Y": 1,
+        "Z": -2
+      },
+      "Id": "stone",
+      "Texture": {
+        "Default": "stone",
+        "Top": null,
+        "Bottom": null,
+        "Left": null,
+        "Right": null,
+        "Front": null,
+        "Back": null
+      }
+    }
+  ]
+}
