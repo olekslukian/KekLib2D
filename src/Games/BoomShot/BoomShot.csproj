@@ -14,5 +14,5 @@
     <ProjectReference Include="..\..\KekLib3D\KekLib3D.csproj" />
     <ProjectReference Include="..\..\KekLib3D.Voxels\KekLib3D.Voxels.csproj" />
   </ItemGroup>
-  <Import Project="..\BoomShot.Content\BuildContent.targets" />
+  <Import Project="..\BuildContent.targets" />
 </Project>

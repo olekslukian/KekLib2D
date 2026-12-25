@@ -1,0 +1,41 @@
+<Project>
+  <PropertyGroup>
+    <MonoGamePlatform Condition="'$(MonoGamePlatform)' == ''">DesktopGL</MonoGamePlatform>
+    <_ContentProjectName Condition="'$(_ContentProjectName)' == ''">$(MSBuildProjectName).Content</_ContentProjectName>
+    <_ContentProjectDir>$(MSBuildThisFileDirectory)$(_ContentProjectName)\</_ContentProjectDir>
+    <_ContentProject>$(_ContentProjectDir)$(_ContentProjectName).csproj</_ContentProject>
+    <_ContentOutputRoot>$(_ContentProjectDir)bin\$(MonoGamePlatform)</_ContentOutputRoot>
+    <_ContentOutputDir>$(_ContentOutputRoot)\Content</_ContentOutputDir>
+    <_ContentIntermediateDir>$(_ContentProjectDir)obj\$(MonoGamePlatform)\Content</_ContentIntermediateDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(_ContentProject)"
+                      ReferenceOutputAssembly="false"
+                      ExcludeAssets="all"
+                      Private="false" />
+    <UpToDateCheckInput Include="$(_ContentProjectDir)Assets\**\*" />
+  </ItemGroup>
+
+  <Target Name="BuildContent"
+          BeforeTargets="AssignTargetPaths"
+          DependsOnTargets="ResolveProjectReferences"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <Exec Condition="'$(WorkflowMode)' != 'true' and '$(NoBuild)' != 'true'"
+          Command="dotnet run --project &quot;$(_ContentProject)&quot; -c $(Configuration) --no-build -- build -s &quot;$(_ContentProjectDir)Assets&quot; -o &quot;$(_ContentOutputRoot)&quot; -i &quot;$(_ContentIntermediateDir)&quot; -p $(MonoGamePlatform) -g Reach" />
+
+    <ItemGroup>
+      <_BuiltContent Include="$(_ContentOutputDir)\**\*" />
+      <Content Include="@(_BuiltContent)">
+        <Link>Content\%(RecursiveDir)%(Filename)%(Extension)</Link>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        <Visible>false</Visible>
+      </Content>
+    </ItemGroup>
+  </Target>
+
+  <Target Name="CleanContent" AfterTargets="Clean">
+    <RemoveDir Directories="$(_ContentOutputRoot);$(_ContentIntermediateDir)" />
+  </Target>
+</Project>

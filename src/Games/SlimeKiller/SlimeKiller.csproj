@@ -28,5 +28,5 @@
   <ItemGroup>
     <ProjectReference Include="..\..\KekLib2D.Core\KekLib2D.Core.csproj" />
   </ItemGroup>
-  <Import Project="..\SlimeKiller.Content\BuildContent.targets" />
+  <Import Project="..\BuildContent.targets" />
 </Project>

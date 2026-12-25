@@ -32,5 +32,5 @@
     <ProjectReference Include="..\..\KekLib2D.Core\KekLib2D.Core.csproj" />
     <ProjectReference Include="..\..\KekLib3D\KekLib3D.csproj" />
   </ItemGroup>
-  <Import Project="..\Sandbox.Content\BuildContent.targets" />
+  <Import Project="..\BuildContent.targets" />
 </Project>
