@@ -1,8 +1,9 @@
+using System;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace KekLib3D.Voxels.Rendering;
 
-public class VoxelRenderer(GraphicsDevice graphicsDevice)
+public class VoxelRenderer(GraphicsDevice graphicsDevice) : IDisposable
 {
     readonly GraphicsDevice _graphicsDevice = graphicsDevice;
     VertexBuffer _vertexBuffer;
@@ -11,13 +12,18 @@ public class VoxelRenderer(GraphicsDevice graphicsDevice)
 
     public void Build(VoxelMap map, VoxelDataManager dataManager, VoxelTextureAtlas atlas)
     {
-
         VoxelMesher.Build(map, dataManager, atlas, out var vertices, out var indices);
+        Upload(vertices, indices);
+    }
 
+    public void Upload(VertexPositionNormalTexture[] vertices, short[] indices)
+    {
         _vertexBuffer?.Dispose();
         _indexBuffer?.Dispose();
+        _vertexBuffer = null;
+        _indexBuffer = null;
 
-        if (vertices.Length == 0)
+        if (vertices == null || vertices.Length == 0 || indices == null || indices.Length == 0)
         {
             _primCount = 0;
             return;
@@ -39,5 +45,15 @@ public class VoxelRenderer(GraphicsDevice graphicsDevice)
         _graphicsDevice.Indices = _indexBuffer;
 
         _graphicsDevice.DrawIndexedPrimitives(PrimitiveType.TriangleList, 0, 0, _primCount);
+    }
+
+    public void Dispose()
+    {
+        _vertexBuffer?.Dispose();
+        _indexBuffer?.Dispose();
+        _vertexBuffer = null;
+        _indexBuffer = null;
+        _primCount = 0;
+        GC.SuppressFinalize(this);
     }
 }

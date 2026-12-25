@@ -85,9 +85,6 @@ public class PlayerWithFpsCamera(ControllablePlayer player, FpsCamera camera, Ba
 
     public void Dispose()
     {
-        _effect?.Dispose();
         GC.SuppressFinalize(this);
     }
-
-    ~PlayerWithFpsCamera() => Dispose();
 }
